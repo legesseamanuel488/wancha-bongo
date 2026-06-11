@@ -1,0 +1,8 @@
+{
+  "name": "StakePlay",
+  "description": "A premium Telegram Mini App for participating in stakes with real-time balance tracking and rewards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
