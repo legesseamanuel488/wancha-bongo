@@ -1,36 +1,61 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --animate-blink: blink 1s ease-in-out infinite;
-
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
 }
 
 @layer base {
+  * {
+    -webkit-tap-highlight-color: transparent;
+    box-sizing: border-box;
+  }
   body {
-    @apply font-sans text-slate-900 bg-slate-50;
+    @apply font-sans bg-slate-950 text-white;
+    overscroll-behavior: none;
+    user-select: none;
   }
 }
 
-@layer utilities {
-  /* ስክሮልባርን ለማሳመር */
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 5px;
-  }
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
-  }
-  /* የካርድ ማሳያውን ስክሮልባር ለመደበቅ */
-  .scrollbar-none::-webkit-scrollbar {
-    display: none;
-  }
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2); opacity: 0; }
 }
+
+@keyframes ball-drop {
+  0% { transform: translateY(-20px) scale(0.5); opacity: 0; }
+  60% { transform: translateY(4px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes bingo-flash {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+.animate-ball-drop { animation: ball-drop 0.5s ease-out forwards; }
+.animate-bingo-flash { animation: bingo-flash 0.5s ease-in-out infinite; }
+
+.shimmer-text {
+  background: linear-gradient(90deg, #fbbf24, #f97316, #fbbf24);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s linear infinite;
+}
+
+.card-cell {
+  @apply flex items-center justify-center rounded-lg text-sm font-bold transition-all duration-200 cursor-pointer select-none;
+  aspect-ratio: 1;
+}
+
+.card-cell:active { transform: scale(0.92); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
